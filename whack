@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VR Whack-a-Mole Game</title>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+</head>
+<body>
+    <a-scene background="color: black" vr-mode-ui="enabled: true">
+        <!-- Ground -->
+        <a-plane position="0 0 0" rotation="-90 0 0" width="20" height="20" 
+                 material="color: #90EE90"></a-plane>
+				 <!-- Stars scattered across the sky -->
+        <a-sphere position="10 15 -30" radius="1.1" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="15 20 -40" radius="1.14" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="20 10 -35" radius="1.05" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="25 15 -45" radius="1.06" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="30 5 -50" radius="1.4" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="20 25 -55" radius="1.08" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="15 20 -60" radius="1.02" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="30 10 -65" radius="1.06" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="25 30 -70" radius="1.01" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="35 5 -75" radius="1.05" material="color: white; emissive: white"></a-sphere>
+		<a-sphere position="15 19 -30" radius="1.3" material="color: white; emissive: white"></a-sphere>sive: 
+        
+        <!-- More stars for a fuller sky -->
+        <a-sphere position="-5 25 -80" radius="1.23" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-16 25 -85" radius= "1.031" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-5 15 -90" radius="1.14" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-4 20 -95" radius="1.05" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-20 35 -100" radius="1.06" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-5 0 -105" radius="1.03" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-2 30 -110" radius="1.05" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-15 40 -115" radius="1.04" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-8 15 -120" radius="1.05" material="color: white; emissive: white"></a-sphere>
+        <a-sphere position="-3 25 -125" radius="1.03" material="color: white; emissive: white"></a-sphere>
+
+
+        <!-- Mole holes (dark circles on the ground) -->
+        <a-cylinder id="hole1" position="-3 0.01 -2" radius="0.8" height="0.02" 
+                    material="color: #2F4F2F" rotation="0 0 0"></a-cylinder>
+        <a-cylinder id="hole2" position="0 0.01 -2" radius="0.8" height="0.02" 
+                    material="color: #2F4F2F" rotation="0 0 0"></a-cylinder>
+        <a-cylinder id="hole3" position="3 0.01 -2" radius="0.8" height="0.02" 
+                    material="color: #2F4F2F" rotation="0 0 0"></a-cylinder>
+        <a-cylinder id="hole4" position="-3 0.01 -5" radius="0.8" height="0.02" 
+                    material="color: #2F4F2F" rotation="0 0 0"></a-cylinder>
+        <a-cylinder id="hole5" position="0 0.01 -5" radius="0.8" height="0.02" 
+                    material="color: #2F4F2F" rotation="0 0 0"></a-cylinder>
+        <a-cylinder id="hole6" position="3 0.01 -5" radius="0.8" height="0.02" 
+                    material="color: #2F4F2F" rotation="0 0 0"></a-cylinder>
+
+        <!-- Hole rims (brown rings around holes) -->
+        <a-ring position="-3 0.02 -2" radius-inner="0.8" radius-outer="1" 
+                material="color: #8B4513" rotation="-90 0 0"></a-ring>
+        <a-ring position="0 0.02 -2" radius-inner="0.8" radius-outer="1" 
+                material="color: #8B4513" rotation="-90 0 0"></a-ring>
+        <a-ring position="3 0.02 -2" radius-inner="0.8" radius-outer="1" 
+                material="color: #8B4513" rotation="-90 0 0"></a-ring>
+        <a-ring position="-3 0.02 -5" radius-inner="0.8" radius-outer="1" 
+                material="color: #8B4513" rotation="-90 0 0"></a-ring>
+        <a-ring position="0 0.02 -5" radius-inner="0.8" radius-outer="1" 
+                material="color: #8B4513" rotation="-90 0 0"></a-ring>
+        <a-ring position="3 0.02 -5" radius-inner="0.8" radius-outer="1" 
+                material="color: #8B4513" rotation="-90 0 0"></a-ring>
+
+        <!-- Mole positions (start underground) -->
+        <a-box id="mole1" position="-3 -0.8 -2" width="1" height="1" depth="1" 
+               material="color: brown" class="mole" cursor-listener></a-box>
+        <a-sphere id="mole2" position="0 -0.8 -2" radius="0.5" 
+                  material="color: #8B4513" class="mole" cursor-listener></a-sphere>
+        <a-box id="mole3" position="3 -0.8 -2" width="1" height="1" depth="1" 
+               material="color: brown" class="mole" cursor-listener></a-box>
+        <a-sphere id="mole4" position="-3 -0.8 -5" radius="0.5" 
+                  material="color: #8B4513" class="mole" cursor-listener></a-sphere>
+        <a-box id="mole5" position="0 -0.8 -5" width="1" height="1" depth="1" 
+               material="color: brown" class="mole" cursor-listener></a-box>
+        <a-sphere id="mole6" position="3 -0.8 -5" radius="0.5" 
+                  material="color: #8B4513" class="mole" cursor-listener></a-sphere>
+
+        <!-- Score display -->
+        <a-text id="scoreText" value="Score: 0" position="-2 3 -3" 
+                color="green" scale="2 2 2"></a-text>
+        
+        <!-- Timer display -->
+        <a-text id="timerText" value="Time: 30" position="1 3 -3" 
+                color="red" scale="2 2 2"></a-text>
+        
+        <!-- Game status -->
+        <a-text id="statusText" value="Game Starting..." position="-1 2.5 -3" 
+                color="blue" scale="1.5 1.5 1.5"></a-text>
+
+        <!-- Camera with cursor -->
+        <a-camera>
+            <a-cursor geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+                      material="color: red"
+                      raycaster="objects: .mole">
+            </a-cursor>
+        </a-camera>
+
+        <!-- Lighting -->
+        <a-light type="ambient" color="#404040"></a-light>
+        <a-light type="directional" position="5 10 5" color="#ffffff"></a-light>
+    </a-scene>
+
+    <script>
+        // Game variables
+        let score = 0;
+        let gameRunning = false;
+        let timeLeft = 30;
+        let gameInterval;
+        let timerInterval;
+
+        // Component for handling mole clicks
+        AFRAME.registerComponent('cursor-listener', {
+            init: function() {
+                // Handle clicks
+                this.el.addEventListener('click', () => {
+                    if (this.el.classList.contains('active') && gameRunning) {
+                        this.hitMole();
+                    }
+                });
+            },
+            
+            hitMole: function() {
+                console.log('Mole hit!'); // Debug message
+                
+                // Hide the mole smoothly
+                this.el.setAttribute('animation', {
+                    property: 'position',
+                    to: `${this.el.getAttribute('position').x} -0.8 ${this.el.getAttribute('position').z}`,
+                    dur: 200,
+                    easing: 'easeInQuad'
+                });
+                
+                this.el.classList.remove('active');
+                
+                // Flash effect
+                const originalColor = this.el.getAttribute('material').color;
+                this.el.setAttribute('material', 'color', 'yellow');
+                
+                setTimeout(() => {
+                    this.el.setAttribute('material', 'color', originalColor);
+                }, 300);
+                
+                // Update score
+                score += 10;
+                document.querySelector('#scoreText').setAttribute('value', `Score: ${score}`);
+            }
+        });
+
+        // Function to update timer
+        function updateTimer() {
+            timeLeft--;
+            document.querySelector('#timerText').setAttribute('value', `Time: ${timeLeft}`);
+            
+            // Change timer color when time is running out
+            if (timeLeft <= 10) {
+                document.querySelector('#timerText').setAttribute('color', 'orange');
+            }
+            if (timeLeft <= 5) {
+                document.querySelector('#timerText').setAttribute('color', 'red');
+            }
+            
+            // End game when time runs out
+            if (timeLeft <= 0) {
+                endGame();
+            }
+        }
+
+        // Function to show a random mole
+        function showRandomMole() {
+            if (!gameRunning) return; // Don't show moles if game ended
+            
+            const moles = document.querySelectorAll('.mole');
+            const availableMoles = Array.from(moles).filter(mole => 
+                !mole.classList.contains('active')
+            );
+            
+            if (availableMoles.length > 0) {
+                const randomMole = availableMoles[Math.floor(Math.random() * availableMoles.length)];
+                
+                console.log('Showing mole:', randomMole.id); // Debug message
+                
+                // Make mole pop up smoothly from hole
+                randomMole.setAttribute('animation', {
+                    property: 'position',
+                    to: `${randomMole.getAttribute('position').x} 0.5 ${randomMole.getAttribute('position').z}`,
+                    dur: 300,
+                    easing: 'easeOutQuad'
+                });
+                
+                randomMole.classList.add('active');
+                
+                // Hide mole after 2.5 seconds if not hit
+                setTimeout(() => {
+                    if (randomMole.classList.contains('active') && gameRunning) {
+                        randomMole.classList.remove('active');
+                        randomMole.setAttribute('animation', {
+                            property: 'position',
+                            to: `${randomMole.getAttribute('position').x} -0.8 ${randomMole.getAttribute('position').z}`,
+                            dur: 300,
+                            easing: 'easeInQuad'
+                        });
+                        console.log('Mole timed out:', randomMole.id);
+                    }
+                }, 2500);
+            }
+        }
+
+        // Function to end the game
+        function endGame() {
+            console.log('Game ended!');
+            gameRunning = false;
+            
+            // Clear intervals
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            
+            // Hide all active moles
+            const activeMoles = document.querySelectorAll('.mole.active');
+            activeMoles.forEach(mole => {
+                mole.classList.remove('active');
+                mole.setAttribute('animation', {
+                    property: 'position',
+                    to: `${mole.getAttribute('position').x} -0.8 ${mole.getAttribute('position').z}`,
+                    dur: 300,
+                    easing: 'easeInQuad'
+                });
+            });
+            
+            // Show final score
+            document.querySelector('#statusText').setAttribute('value', `GAME OVER! Final Score: ${score}`);
+            document.querySelector('#statusText').setAttribute('color', 'red');
+            document.querySelector('#statusText').setAttribute('scale', '2 2 2');
+            
+            // Option to restart
+            setTimeout(() => {
+                document.querySelector('#statusText').setAttribute('value', 'Refresh page to play again!');
+                document.querySelector('#statusText').setAttribute('color', 'blue');
+            }, 3000);
+        }
+
+        // Start the game
+        function startGame() {
+            console.log('Game starting!'); // Debug message
+            gameRunning = true;
+            score = 0;
+            timeLeft = 30;
+            
+            document.querySelector('#scoreText').setAttribute('value', 'Score: 0');
+            document.querySelector('#timerText').setAttribute('value', 'Time: 30');
+            document.querySelector('#timerText').setAttribute('color', 'red');
+            document.querySelector('#statusText').setAttribute('value', 'Game Active!');
+            
+            // Start timer countdown
+            timerInterval = setInterval(updateTimer, 1000); // Update every second
+            
+            // Show first mole immediately
+            setTimeout(() => {
+                showRandomMole();
+            }, 1000);
+            
+            // Continue showing moles at intervals
+            gameInterval = setInterval(() => {
+                if (gameRunning) {
+                    showRandomMole();
+                } else {
+                    clearInterval(gameInterval);
+                }
+            }, 1800); // Show a new mole every 1.8 seconds
+        }
+
+        // Wait for scene to load, then start game
+        document.querySelector('a-scene').addEventListener('loaded', () => {
+            console.log('Scene loaded, starting game in 3 seconds...');
+            document.querySelector('#statusText').setAttribute('value', 'Starting in 3 seconds...');
+            
+            // Countdown before game starts
+            let countdown = 3;
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                if (countdown > 0) {
+                    document.querySelector('#statusText').setAttribute('value', `Starting in ${countdown}...`);
+                } else {
+                    clearInterval(countdownInterval);
+                    startGame();
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
